@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Autofac Project. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
-using Autofac.Extras.AggregateService.Test.Stubs;
+using Autofac.Extras.AggregateService.Specification.Test.Stubs;
 
-namespace Autofac.Extras.AggregateService.Test.Features;
+namespace Autofac.Extras.AggregateService.Specification.Test.Features;
 
 /// <summary>
 /// Verifies the generated path honors generic method constraints.

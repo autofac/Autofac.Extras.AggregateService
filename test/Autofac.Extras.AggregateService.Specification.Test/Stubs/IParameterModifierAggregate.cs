@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Autofac Project. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
-namespace Autofac.Extras.AggregateService.Test.Stubs;
+namespace Autofac.Extras.AggregateService.Specification.Test.Stubs;
 
 /// <summary>
 /// An aggregate service exercising <c>in</c> and <c>params</c> parameter
