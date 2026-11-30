@@ -9,16 +9,6 @@ namespace Autofac.Extras.AggregateService.Specification.Test.Features;
 public class InheritanceTests
 {
     [Fact]
-    public void ResolvePropertyOnSuperType()
-    {
-        var someDependency = Substitute.For<ISomeDependency>();
-        using var container = CreateContainer(someDependency, Substitute.For<ISomeOtherDependency>());
-        var aggregateService = container.Resolve<ISubService>();
-
-        Assert.Equal(someDependency, aggregateService.SomeDependency);
-    }
-
-    [Fact]
     public void ResolvePropertyOnSubType()
     {
         var someOtherDependency = Substitute.For<ISomeOtherDependency>();
@@ -26,6 +16,16 @@ public class InheritanceTests
         var aggregateService = container.Resolve<ISubService>();
 
         Assert.Equal(someOtherDependency, aggregateService.SomeOtherDependency);
+    }
+
+    [Fact]
+    public void ResolvePropertyOnSuperType()
+    {
+        var someDependency = Substitute.For<ISomeDependency>();
+        using var container = CreateContainer(someDependency, Substitute.For<ISomeOtherDependency>());
+        var aggregateService = container.Resolve<ISubService>();
+
+        Assert.Equal(someDependency, aggregateService.SomeDependency);
     }
 
     private static IContainer CreateContainer(ISomeDependency someDependency, ISomeOtherDependency someOtherDependency)

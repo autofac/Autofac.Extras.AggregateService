@@ -8,18 +8,6 @@ namespace Autofac.Extras.AggregateService.Test;
 public class GeneratedAggregateServiceRegistryTests
 {
     [Fact]
-    public void Register_NullFactory()
-    {
-        Assert.Throws<ArgumentNullException>(() => GeneratedAggregateServiceRegistry.Register(typeof(IClosedAggregate), null!));
-    }
-
-    [Fact]
-    public void Register_NullInterfaceType()
-    {
-        Assert.Throws<ArgumentNullException>(() => GeneratedAggregateServiceRegistry.Register(null!, _ => new ClosedAggregate()));
-    }
-
-    [Fact]
     public void RegisterOpenGeneric_NullBackingType()
     {
         Assert.Throws<ArgumentNullException>(() => GeneratedAggregateServiceRegistry.RegisterOpenGeneric(typeof(IOpenAggregate<>), null!));
@@ -29,6 +17,18 @@ public class GeneratedAggregateServiceRegistryTests
     public void RegisterOpenGeneric_NullInterfaceType()
     {
         Assert.Throws<ArgumentNullException>(() => GeneratedAggregateServiceRegistry.RegisterOpenGeneric(null!, typeof(OpenAggregate<>)));
+    }
+
+    [Fact]
+    public void Register_NullFactory()
+    {
+        Assert.Throws<ArgumentNullException>(() => GeneratedAggregateServiceRegistry.Register(typeof(IClosedAggregate), null!));
+    }
+
+    [Fact]
+    public void Register_NullInterfaceType()
+    {
+        Assert.Throws<ArgumentNullException>(() => GeneratedAggregateServiceRegistry.Register(null!, _ => new ClosedAggregate()));
     }
 
     [Fact]

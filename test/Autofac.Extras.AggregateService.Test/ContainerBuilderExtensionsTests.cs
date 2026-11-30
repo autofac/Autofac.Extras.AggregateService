@@ -8,6 +8,20 @@ namespace Autofac.Extras.AggregateService.Test;
 public class ContainerBuilderExtensionsTests
 {
     [Fact]
+    public void RegisterAggregateService_DeeplyNestedOpenGeneric()
+    {
+        var builder = new ContainerBuilder();
+
+        // while
+        // builder.RegisterAggregateService(typeof(IOpenGenericAggregateWithTypeParameter<IOpenGeneric<>>));
+        // is not syntactical legal, the following however is.
+        var myTrickyType = typeof(IOpenGenericAggregateWithTypeParameter<>).MakeGenericType(typeof(IOpenGeneric<>));
+
+        var action = new Action(() => builder.RegisterAggregateService(myTrickyType));
+        Assert.Throws<ArgumentException>(action);
+    }
+
+    [Fact]
     public void RegisterAggregateService_NonInterfaceType()
     {
         var builder = new ContainerBuilder();
@@ -26,19 +40,5 @@ public class ContainerBuilderExtensionsTests
     {
         var builder = new ContainerBuilder();
         Assert.Throws<ArgumentException>(() => builder.RegisterAggregateService<MyService>());
-    }
-
-    [Fact]
-    public void RegisterAggregateService_DeeplyNestedOpenGeneric()
-    {
-        var builder = new ContainerBuilder();
-
-        // while
-        // builder.RegisterAggregateService(typeof(IOpenGenericAggregateWithTypeParameter<IOpenGeneric<>>));
-        // is not syntactical legal, the following however is.
-        var myTrickyType = typeof(IOpenGenericAggregateWithTypeParameter<>).MakeGenericType(typeof(IOpenGeneric<>));
-
-        var action = new Action(() => builder.RegisterAggregateService(myTrickyType));
-        Assert.Throws<ArgumentException>(action);
     }
 }

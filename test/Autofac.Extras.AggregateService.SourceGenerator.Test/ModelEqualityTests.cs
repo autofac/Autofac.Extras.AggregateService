@@ -14,108 +14,6 @@ namespace Autofac.Extras.AggregateService.SourceGenerator.Test;
 public class ModelEqualityTests
 {
     [Fact]
-    public void EquatableArray_ElementsMatch()
-    {
-        var left = new EquatableArray<string>(new[] { "a", "b" });
-        var right = new EquatableArray<string>(new[] { "a", "b" });
-
-        Assert.True(left.Equals(right));
-        Assert.True(left == right);
-        Assert.False(left != right);
-        Assert.Equal(left.GetHashCode(), right.GetHashCode());
-    }
-
-    [Fact]
-    public void EquatableArray_ElementsDiffer()
-    {
-        var left = new EquatableArray<string>(new[] { "a", "b" });
-        var right = new EquatableArray<string>(new[] { "a", "c" });
-
-        Assert.False(left.Equals(right));
-        Assert.True(left != right);
-    }
-
-    [Fact]
-    public void EquatableArray_LengthsDiffer()
-    {
-        var left = new EquatableArray<string>(new[] { "a" });
-        var right = new EquatableArray<string>(new[] { "a", "b" });
-
-        Assert.False(left.Equals(right));
-    }
-
-    [Fact]
-    public void EquatableArray_BothDefault()
-    {
-        var left = default(EquatableArray<string>);
-        var right = default(EquatableArray<string>);
-
-        Assert.True(left.Equals(right));
-        Assert.Empty(left);
-        Assert.Equal(0, left.GetHashCode());
-    }
-
-    [Fact]
-    public void EquatableArray_IndexerCountAndEnumeration()
-    {
-        var array = new EquatableArray<string>(new[] { "x", "y" });
-
-        Assert.Equal(2, array.Count);
-        Assert.Equal("x", array[0]);
-        Assert.Equal(new[] { "x", "y" }, array.ToArray());
-        Assert.Equal(new[] { "x", "y" }, System.Linq.Enumerable.ToArray(array));
-    }
-
-    [Fact]
-    public void EquatableArray_EqualsObjectOverload()
-    {
-        var array = new EquatableArray<string>(new[] { "a" });
-
-        Assert.True(array.Equals((object)new EquatableArray<string>(new[] { "a" })));
-        Assert.False(array.Equals("not an array"));
-        Assert.False(array.Equals(null));
-    }
-
-    [Fact]
-    public void ParameterModel_EachMemberVaried()
-    {
-        var baseline = new ParameterModel("value", "int", string.Empty);
-
-        Assert.Equal(baseline, new ParameterModel("value", "int", string.Empty));
-        Assert.Equal(baseline.GetHashCode(), new ParameterModel("value", "int", string.Empty).GetHashCode());
-        Assert.NotEqual(baseline, new ParameterModel("other", "int", string.Empty));
-        Assert.NotEqual(baseline, new ParameterModel("value", "string", string.Empty));
-        Assert.NotEqual(baseline, new ParameterModel("value", "int", "in "));
-        Assert.False(baseline.Equals("not a parameter"));
-    }
-
-    [Fact]
-    public void TypeParameterModel_EachMemberVaried()
-    {
-        var baseline = new TypeParameterModel("T", "class");
-
-        Assert.Equal(baseline, new TypeParameterModel("T", "class"));
-        Assert.Equal(baseline.GetHashCode(), new TypeParameterModel("T", "class").GetHashCode());
-        Assert.NotEqual(baseline, new TypeParameterModel("U", "class"));
-        Assert.NotEqual(baseline, new TypeParameterModel("T", "struct"));
-        Assert.False(baseline.Equals("not a type parameter"));
-    }
-
-    [Fact]
-    public void MemberModel_EachMemberVaried()
-    {
-        var baseline = CreateMember();
-
-        Assert.Equal(baseline, CreateMember());
-        Assert.Equal(baseline.GetHashCode(), CreateMember().GetHashCode());
-        Assert.NotEqual(baseline, CreateMember(name: "Other"));
-        Assert.NotEqual(baseline, CreateMember(kind: MemberKind.ParameterlessMethod));
-        Assert.NotEqual(baseline, CreateMember(returnType: "string"));
-        Assert.NotEqual(baseline, CreateMember(hasSetter: true));
-        Assert.False(baseline.Equals("not a member"));
-    }
-
-    [Fact]
     public void AggregateServiceModel_EachMemberVaried()
     {
         var baseline = CreateAggregate();
@@ -142,6 +40,69 @@ public class ModelEqualityTests
     }
 
     [Fact]
+    public void EquatableArray_BothDefault()
+    {
+        var left = default(EquatableArray<string>);
+        var right = default(EquatableArray<string>);
+
+        Assert.True(left.Equals(right));
+        Assert.Empty(left);
+        Assert.Equal(0, left.GetHashCode());
+    }
+
+    [Fact]
+    public void EquatableArray_ElementsDiffer()
+    {
+        var left = new EquatableArray<string>(new[] { "a", "b" });
+        var right = new EquatableArray<string>(new[] { "a", "c" });
+
+        Assert.False(left.Equals(right));
+        Assert.True(left != right);
+    }
+
+    [Fact]
+    public void EquatableArray_ElementsMatch()
+    {
+        var left = new EquatableArray<string>(new[] { "a", "b" });
+        var right = new EquatableArray<string>(new[] { "a", "b" });
+
+        Assert.True(left.Equals(right));
+        Assert.True(left == right);
+        Assert.False(left != right);
+        Assert.Equal(left.GetHashCode(), right.GetHashCode());
+    }
+
+    [Fact]
+    public void EquatableArray_EqualsObjectOverload()
+    {
+        var array = new EquatableArray<string>(new[] { "a" });
+
+        Assert.True(array.Equals((object)new EquatableArray<string>(new[] { "a" })));
+        Assert.False(array.Equals("not an array"));
+        Assert.False(array.Equals(null));
+    }
+
+    [Fact]
+    public void EquatableArray_IndexerCountAndEnumeration()
+    {
+        var array = new EquatableArray<string>(new[] { "x", "y" });
+
+        Assert.Equal(2, array.Count);
+        Assert.Equal("x", array[0]);
+        Assert.Equal(new[] { "x", "y" }, array.ToArray());
+        Assert.Equal(new[] { "x", "y" }, System.Linq.Enumerable.ToArray(array));
+    }
+
+    [Fact]
+    public void EquatableArray_LengthsDiffer()
+    {
+        var left = new EquatableArray<string>(new[] { "a" });
+        var right = new EquatableArray<string>(new[] { "a", "b" });
+
+        Assert.False(left.Equals(right));
+    }
+
+    [Fact]
     public void LocationInfo_RoundTrip()
     {
         var span = new TextSpan(0, 5);
@@ -155,6 +116,45 @@ public class ModelEqualityTests
 
         var location = baseline.ToLocation();
         Assert.Equal("File.cs", location.GetLineSpan().Path);
+    }
+
+    [Fact]
+    public void MemberModel_EachMemberVaried()
+    {
+        var baseline = CreateMember();
+
+        Assert.Equal(baseline, CreateMember());
+        Assert.Equal(baseline.GetHashCode(), CreateMember().GetHashCode());
+        Assert.NotEqual(baseline, CreateMember(name: "Other"));
+        Assert.NotEqual(baseline, CreateMember(kind: MemberKind.ParameterlessMethod));
+        Assert.NotEqual(baseline, CreateMember(returnType: "string"));
+        Assert.NotEqual(baseline, CreateMember(hasSetter: true));
+        Assert.False(baseline.Equals("not a member"));
+    }
+
+    [Fact]
+    public void ParameterModel_EachMemberVaried()
+    {
+        var baseline = new ParameterModel("value", "int", string.Empty);
+
+        Assert.Equal(baseline, new ParameterModel("value", "int", string.Empty));
+        Assert.Equal(baseline.GetHashCode(), new ParameterModel("value", "int", string.Empty).GetHashCode());
+        Assert.NotEqual(baseline, new ParameterModel("other", "int", string.Empty));
+        Assert.NotEqual(baseline, new ParameterModel("value", "string", string.Empty));
+        Assert.NotEqual(baseline, new ParameterModel("value", "int", "in "));
+        Assert.False(baseline.Equals("not a parameter"));
+    }
+
+    [Fact]
+    public void TypeParameterModel_EachMemberVaried()
+    {
+        var baseline = new TypeParameterModel("T", "class");
+
+        Assert.Equal(baseline, new TypeParameterModel("T", "class"));
+        Assert.Equal(baseline.GetHashCode(), new TypeParameterModel("T", "class").GetHashCode());
+        Assert.NotEqual(baseline, new TypeParameterModel("U", "class"));
+        Assert.NotEqual(baseline, new TypeParameterModel("T", "struct"));
+        Assert.False(baseline.Equals("not a type parameter"));
     }
 
     private static MemberModel CreateMember(

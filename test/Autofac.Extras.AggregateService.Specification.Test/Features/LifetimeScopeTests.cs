@@ -15,17 +15,6 @@ namespace Autofac.Extras.AggregateService.Specification.Test.Features;
 public class LifetimeScopeTests
 {
     [Fact]
-    public void ResolvesFromChildScope()
-    {
-        using var container = CreateContainer();
-        using var scope = container.BeginLifetimeScope();
-
-        var aggregate = scope.Resolve<IAggregateService>();
-
-        Assert.NotNull(aggregate.MyService);
-    }
-
-    [Fact]
     public void MethodResolvesScopedDependencyFromOwningScope()
     {
         using var container = CreateContainer();
@@ -39,6 +28,17 @@ public class LifetimeScopeTests
         var fromAggregate = aggregate.GetMyService();
 
         Assert.Same(scopedService, fromAggregate);
+    }
+
+    [Fact]
+    public void ResolvesFromChildScope()
+    {
+        using var container = CreateContainer();
+        using var scope = container.BeginLifetimeScope();
+
+        var aggregate = scope.Resolve<IAggregateService>();
+
+        Assert.NotNull(aggregate.MyService);
     }
 
     private static IContainer CreateContainer()

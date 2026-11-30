@@ -25,6 +25,16 @@ public class AggregateServiceRegistrationTests
     }
 
     [Fact]
+    public void GenericRegistrationRegistersAggregate()
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterAggregateService<IAggregateService>();
+        var container = builder.Build();
+
+        Assert.True(container.IsRegistered<IAggregateService>());
+    }
+
+    [Fact]
     public void RegistrationByTypeRegistersAggregate()
     {
         var builder = new ContainerBuilder();
@@ -46,15 +56,5 @@ public class AggregateServiceRegistrationTests
         var secondInstance = container.Resolve<IAggregateService>();
 
         Assert.NotSame(secondInstance, firstInstance);
-    }
-
-    [Fact]
-    public void GenericRegistrationRegistersAggregate()
-    {
-        var builder = new ContainerBuilder();
-        builder.RegisterAggregateService<IAggregateService>();
-        var container = builder.Build();
-
-        Assert.True(container.IsRegistered<IAggregateService>());
     }
 }

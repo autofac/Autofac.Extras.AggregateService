@@ -9,47 +9,6 @@ namespace Autofac.Extras.AggregateService.Specification.Test.Features;
 public class AggregateServiceTests
 {
     [Fact]
-    public void PropertyResolvesService()
-    {
-        using var container = CreateContainer();
-        var aggregateService = container.Resolve<IAggregateService>();
-
-        var service = aggregateService.MyService;
-        Assert.NotNull(service);
-        Assert.IsAssignableFrom<IMyService>(service);
-    }
-
-    [Fact]
-    public void PropertyGetterReturnsSameInstance()
-    {
-        using var container = CreateContainer();
-        var aggregateService = container.Resolve<IAggregateService>();
-
-        var firstInstance = aggregateService.MyService;
-        var secondInstance = aggregateService.MyService;
-
-        Assert.Same(secondInstance, firstInstance);
-    }
-
-    [Fact]
-    public void PropertySetterIsUnsupported()
-    {
-        using var container = CreateContainer();
-        var aggregateService = container.Resolve<IAggregateService>();
-
-        Assert.Throws<InvalidOperationException>(() => aggregateService.PropertyWithSetter = null!);
-    }
-
-    [Fact]
-    public void VoidMethodIsUnsupported()
-    {
-        using var container = CreateContainer();
-        var aggregateService = container.Resolve<IAggregateService>();
-
-        Assert.Throws<InvalidOperationException>(() => aggregateService.MethodWithoutReturnValue());
-    }
-
-    [Fact]
     public void MethodResolvesService()
     {
         using var container = CreateContainer();
@@ -58,6 +17,30 @@ public class AggregateServiceTests
         var service = aggregateService.GetMyService();
         Assert.NotNull(service);
         Assert.IsAssignableFrom<IMyService>(service);
+    }
+
+    [Fact]
+    public void MethodWithNullParameterPassesParameterToService()
+    {
+        using var container = CreateContainer();
+        var aggregateService = container.Resolve<IAggregateService>();
+
+        var myService = aggregateService.GetMyService(null);
+
+        Assert.Null(myService.SomeStringValue);
+    }
+
+    [Fact]
+    public void MethodWithParameterPassesParameterAndOtherDependenciesToService()
+    {
+        var someDependency = Substitute.For<ISomeDependency>();
+        using var container = CreateContainer(someDependency);
+        var aggregateService = container.Resolve<IAggregateService>();
+
+        var myService = aggregateService.GetMyService("text");
+
+        Assert.Equal("text", myService.SomeStringValue);
+        Assert.Equal(someDependency, myService.SomeDependency);
     }
 
     [Fact]
@@ -85,27 +68,44 @@ public class AggregateServiceTests
     }
 
     [Fact]
-    public void MethodWithNullParameterPassesParameterToService()
+    public void PropertyGetterReturnsSameInstance()
     {
         using var container = CreateContainer();
         var aggregateService = container.Resolve<IAggregateService>();
 
-        var myService = aggregateService.GetMyService(null);
+        var firstInstance = aggregateService.MyService;
+        var secondInstance = aggregateService.MyService;
 
-        Assert.Null(myService.SomeStringValue);
+        Assert.Same(secondInstance, firstInstance);
     }
 
     [Fact]
-    public void MethodWithParameterPassesParameterAndOtherDependenciesToService()
+    public void PropertyResolvesService()
     {
-        var someDependency = Substitute.For<ISomeDependency>();
-        using var container = CreateContainer(someDependency);
+        using var container = CreateContainer();
         var aggregateService = container.Resolve<IAggregateService>();
 
-        var myService = aggregateService.GetMyService("text");
+        var service = aggregateService.MyService;
+        Assert.NotNull(service);
+        Assert.IsAssignableFrom<IMyService>(service);
+    }
 
-        Assert.Equal("text", myService.SomeStringValue);
-        Assert.Equal(someDependency, myService.SomeDependency);
+    [Fact]
+    public void PropertySetterIsUnsupported()
+    {
+        using var container = CreateContainer();
+        var aggregateService = container.Resolve<IAggregateService>();
+
+        Assert.Throws<InvalidOperationException>(() => aggregateService.PropertyWithSetter = null!);
+    }
+
+    [Fact]
+    public void VoidMethodIsUnsupported()
+    {
+        using var container = CreateContainer();
+        var aggregateService = container.Resolve<IAggregateService>();
+
+        Assert.Throws<InvalidOperationException>(() => aggregateService.MethodWithoutReturnValue());
     }
 
     private static IContainer CreateContainer(ISomeDependency? someDependency = null)

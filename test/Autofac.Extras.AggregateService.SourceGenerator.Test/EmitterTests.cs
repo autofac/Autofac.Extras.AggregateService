@@ -12,6 +12,17 @@ namespace Autofac.Extras.AggregateService.SourceGenerator.Test;
 public class EmitterTests
 {
     [Fact]
+    public void EmitRegistrations_PolyfillNotRequested()
+    {
+        var model = CreateClosedModel();
+
+        var source = Emitter.EmitRegistrations(new[] { model }, needsModuleInitializerPolyfill: false);
+
+        Assert.DoesNotContain("class ModuleInitializerAttribute", source, StringComparison.Ordinal);
+        Assert.Contains("GeneratedAggregateServiceModuleInitializer", source, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void EmitRegistrations_PolyfillRequested()
     {
         var model = CreateClosedModel();
@@ -20,17 +31,6 @@ public class EmitterTests
 
         Assert.Contains("namespace System.Runtime.CompilerServices", source, StringComparison.Ordinal);
         Assert.Contains("class ModuleInitializerAttribute", source, StringComparison.Ordinal);
-        Assert.Contains("GeneratedAggregateServiceModuleInitializer", source, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void EmitRegistrations_PolyfillNotRequested()
-    {
-        var model = CreateClosedModel();
-
-        var source = Emitter.EmitRegistrations(new[] { model }, needsModuleInitializerPolyfill: false);
-
-        Assert.DoesNotContain("class ModuleInitializerAttribute", source, StringComparison.Ordinal);
         Assert.Contains("GeneratedAggregateServiceModuleInitializer", source, StringComparison.Ordinal);
     }
 
