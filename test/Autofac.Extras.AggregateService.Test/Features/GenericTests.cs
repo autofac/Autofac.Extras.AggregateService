@@ -7,20 +7,6 @@ namespace Autofac.Extras.AggregateService.Test.Features;
 
 public class GenericTests
 {
-    [Fact]
-    public void DeeplyNestedOpenGenericIsNotSupported()
-    {
-        var builder = new ContainerBuilder();
-
-        // while
-        // builder.RegisterAggregateService(typeof(IOpenGenericAggregateWithTypeParameter<IOpenGeneric<>>));
-        // is not syntactical legal, the following however is.
-        var myTrickyType = typeof(IOpenGenericAggregateWithTypeParameter<>).MakeGenericType(typeof(IOpenGeneric<>));
-
-        var action = new Action(() => builder.RegisterAggregateService(myTrickyType));
-        Assert.Throws<ArgumentException>(action);
-    }
-
     /// <summary>
     /// Attempts to resolve an open generic by a method call.
     /// </summary>

@@ -9,25 +9,6 @@ namespace Autofac.Extras.AggregateService.Test;
 public class AggregateServiceGeneratorTests
 {
     [Fact]
-    public void CreateInstance_InterfaceType()
-    {
-        using var container = CreateContainer();
-        var instance = AggregateServiceGenerator.CreateInstance(typeof(IAggregateService), container);
-        Assert.IsAssignableFrom<IAggregateService>(instance);
-    }
-
-    [Fact]
-    public void CreateInstance_NestedInterfaceType()
-    {
-        using var container = CreateContainer();
-
-        var instance = AggregateServiceGenerator.CreateInstance(typeof(INestedAggregateService), container);
-
-        var aggregateService = Assert.IsAssignableFrom<INestedAggregateService>(instance);
-        Assert.NotNull(aggregateService.MyService);
-    }
-
-    [Fact]
     public void CreateInstance_NullComponentContext()
     {
         Assert.Throws<ArgumentNullException>(() => AggregateServiceGenerator.CreateInstance(typeof(IAggregateService), null!));
@@ -38,14 +19,6 @@ public class AggregateServiceGeneratorTests
     {
         using var container = CreateContainer();
         Assert.Throws<ArgumentNullException>(() => AggregateServiceGenerator.CreateInstance(null!, container));
-    }
-
-    [Fact]
-    public void CreateInstance_T_InterfaceType()
-    {
-        using var container = CreateContainer();
-        var instance = AggregateServiceGenerator.CreateInstance<IAggregateService>(container);
-        Assert.IsAssignableFrom<IAggregateService>(instance);
     }
 
     [Fact]
@@ -60,13 +33,5 @@ public class AggregateServiceGeneratorTests
         var builder = new ContainerBuilder();
         builder.RegisterInstance(Substitute.For<IMyService>());
         return builder.Build();
-    }
-
-    public interface INestedAggregateService
-    {
-        IMyService MyService
-        {
-            get;
-        }
     }
 }

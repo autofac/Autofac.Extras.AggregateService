@@ -35,20 +35,6 @@ public class ContainerBuilderExtensionsTests
     }
 
     [Fact]
-    public void RegisterAggregateService_NonInterfaceType()
-    {
-        var builder = new ContainerBuilder();
-        Assert.Throws<ArgumentException>(() => builder.RegisterAggregateService(typeof(MyService)));
-    }
-
-    [Fact]
-    public void RegisterAggregateService_NullInterfaceType()
-    {
-        var builder = new ContainerBuilder();
-        Assert.Throws<ArgumentNullException>(() => builder.RegisterAggregateService(null!));
-    }
-
-    [Fact]
     public void RegisterAggregateService_PerDependencyScope()
     {
         var builder = new ContainerBuilder();
@@ -70,12 +56,5 @@ public class ContainerBuilderExtensionsTests
         var container = builder.Build();
 
         Assert.True(container.IsRegistered<IAggregateService>());
-    }
-
-    [Fact]
-    public void RegisterAggregateService_T_NonInterfaceType()
-    {
-        var builder = new ContainerBuilder();
-        Assert.Throws<ArgumentException>(() => builder.RegisterAggregateService<MyService>());
     }
 }

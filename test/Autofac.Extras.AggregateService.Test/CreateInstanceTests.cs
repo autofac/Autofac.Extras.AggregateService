@@ -1,0 +1,52 @@
+﻿// Copyright (c) Autofac Project. All rights reserved.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
+
+using Autofac.Extras.AggregateService.Test.Stubs;
+using NSubstitute;
+
+namespace Autofac.Extras.AggregateService.Test;
+
+public class CreateInstanceTests
+{
+    private static IContainer CreateContainer()
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterInstance(Substitute.For<IMyService>());
+        return builder.Build();
+    }
+
+    public interface INestedAggregateService
+    {
+        IMyService MyService
+        {
+            get;
+        }
+    }
+
+    [Fact]
+    public void CreateInstance_InterfaceType()
+    {
+        using var container = CreateContainer();
+        var instance = AggregateServiceGenerator.CreateInstance(typeof(IAggregateService), container);
+        Assert.IsAssignableFrom<IAggregateService>(instance);
+    }
+
+    [Fact]
+    public void CreateInstance_NestedInterfaceType()
+    {
+        using var container = CreateContainer();
+
+        var instance = AggregateServiceGenerator.CreateInstance(typeof(INestedAggregateService), container);
+
+        var aggregateService = Assert.IsAssignableFrom<INestedAggregateService>(instance);
+        Assert.NotNull(aggregateService.MyService);
+    }
+
+    [Fact]
+    public void CreateInstance_T_InterfaceType()
+    {
+        using var container = CreateContainer();
+        var instance = AggregateServiceGenerator.CreateInstance<IAggregateService>(container);
+        Assert.IsAssignableFrom<IAggregateService>(instance);
+    }
+}
