@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Autofac Project. All rights reserved.
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
-using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 
 namespace Autofac.Extras.AggregateService.SourceGenerator.Test;
@@ -15,7 +14,7 @@ namespace Autofac.Extras.AggregateService.SourceGenerator.Test;
 public class ModelEqualityTests
 {
     [Fact]
-    public void EquatableArray_EqualWhenElementsMatch()
+    public void EquatableArray_ElementsMatch()
     {
         var left = new EquatableArray<string>(new[] { "a", "b" });
         var right = new EquatableArray<string>(new[] { "a", "b" });
@@ -27,7 +26,7 @@ public class ModelEqualityTests
     }
 
     [Fact]
-    public void EquatableArray_UnequalWhenElementsDiffer()
+    public void EquatableArray_ElementsDiffer()
     {
         var left = new EquatableArray<string>(new[] { "a", "b" });
         var right = new EquatableArray<string>(new[] { "a", "c" });
@@ -37,7 +36,7 @@ public class ModelEqualityTests
     }
 
     [Fact]
-    public void EquatableArray_UnequalWhenLengthsDiffer()
+    public void EquatableArray_LengthsDiffer()
     {
         var left = new EquatableArray<string>(new[] { "a" });
         var right = new EquatableArray<string>(new[] { "a", "b" });
@@ -46,7 +45,7 @@ public class ModelEqualityTests
     }
 
     [Fact]
-    public void EquatableArray_DefaultAndDefaultAreEqual()
+    public void EquatableArray_BothDefault()
     {
         var left = default(EquatableArray<string>);
         var right = default(EquatableArray<string>);
@@ -78,7 +77,7 @@ public class ModelEqualityTests
     }
 
     [Fact]
-    public void ParameterModel_EqualityConsidersAllMembers()
+    public void ParameterModel_EachMemberVaried()
     {
         var baseline = new ParameterModel("value", "int", string.Empty);
 
@@ -91,7 +90,7 @@ public class ModelEqualityTests
     }
 
     [Fact]
-    public void TypeParameterModel_EqualityConsidersAllMembers()
+    public void TypeParameterModel_EachMemberVaried()
     {
         var baseline = new TypeParameterModel("T", "class");
 
@@ -103,7 +102,7 @@ public class ModelEqualityTests
     }
 
     [Fact]
-    public void MemberModel_EqualityConsidersAllMembers()
+    public void MemberModel_EachMemberVaried()
     {
         var baseline = CreateMember();
 
@@ -117,7 +116,7 @@ public class ModelEqualityTests
     }
 
     [Fact]
-    public void AggregateServiceModel_EqualityConsidersAllMembers()
+    public void AggregateServiceModel_EachMemberVaried()
     {
         var baseline = CreateAggregate();
 
@@ -129,7 +128,7 @@ public class ModelEqualityTests
     }
 
     [Fact]
-    public void DiscoveryResult_SupportedAndUnsupportedAreDistinct()
+    public void DiscoveryResult_SupportedAndUnsupported()
     {
         var supported = DiscoveryResult.Supported(CreateAggregate());
         var unsupported = DiscoveryResult.Unsupported("global::Foo.IBar", location: null);
@@ -143,7 +142,7 @@ public class ModelEqualityTests
     }
 
     [Fact]
-    public void LocationInfo_RoundTripsAndCompares()
+    public void LocationInfo_RoundTrip()
     {
         var span = new TextSpan(0, 5);
         var lineSpan = new LinePositionSpan(new LinePosition(1, 0), new LinePosition(1, 5));

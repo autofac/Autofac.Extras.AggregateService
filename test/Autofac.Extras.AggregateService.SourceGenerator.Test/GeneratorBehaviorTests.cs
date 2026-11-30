@@ -8,7 +8,7 @@ namespace Autofac.Extras.AggregateService.SourceGenerator.Test;
 public class GeneratorBehaviorTests
 {
     [Fact]
-    public void GeneratedSourcesCompileWithoutDiagnostics()
+    public void Generate_ClosedAndOpenAggregates()
     {
         var source = @"using System;
 using Autofac;
@@ -50,7 +50,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void LookAlikeMethodsAreNotMatched()
+    public void Generate_LookAlikeMethods()
     {
         // A user type with methods named RegisterAggregateService / CreateInstance that are NOT
         // the Autofac ones must not trigger generation.
@@ -85,7 +85,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void RuntimeComputedTypeIsNotMatched()
+    public void Generate_RuntimeComputedType()
     {
         // A registration whose Type is computed at runtime cannot be seen statically, so the
         // generator emits nothing and the runtime falls back to the dynamic proxy.
@@ -114,7 +114,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void UnsupportedInterfaceReportsDiagnostic()
+    public void Generate_UnsupportedInterface()
     {
         // An interface with a ref/out parameter cannot be generated; the generator should report
         // AGSVC001 so the silent dynamic-proxy fallback is visible to the consumer.
@@ -149,7 +149,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void UnsupportedInterfaceReportedOncePerInterface()
+    public void Generate_UnsupportedInterfaceRepeated()
     {
         // The same unsupported interface registered from multiple call sites should report only
         // a single AGSVC001 diagnostic.
@@ -182,7 +182,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void NonInterfaceTypeArgumentIsNotGenerated()
+    public void Generate_NonInterfaceTypeArgument()
     {
         // CreateInstance<T> where T is not an interface cannot be an aggregate service; the
         // generator must skip it (the runtime throws ArgumentException instead).
@@ -207,7 +207,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void NestedInterfaceIsNotGenerated()
+    public void Generate_NestedInterface()
     {
         // An aggregate interface nested inside another type is not supported; the generator skips
         // it and the runtime falls back to the dynamic proxy.
@@ -243,7 +243,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void InterfaceWithEventIsNotGenerated()
+    public void Generate_InterfaceWithEvent()
     {
         // Events are an unsupported member shape; the generator skips the interface and reports
         // AGSVC001 so the dynamic-proxy fallback is visible.
@@ -279,7 +279,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void InterfaceWithNestedTypeMemberIsNotGenerated()
+    public void Generate_InterfaceWithNestedTypeMember()
     {
         // A nested type is a member shape that is neither a property nor a method, so the
         // interface is unsupported and falls back to the dynamic proxy.
@@ -317,7 +317,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void InterfaceWithIndexerIsNotGenerated()
+    public void Generate_InterfaceWithIndexer()
     {
         // An indexer can't be resolved as a single service; the interface falls back to the proxy.
         var source = @"using Autofac;
@@ -349,7 +349,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void InterfaceWithWriteOnlyPropertyIsNotGenerated()
+    public void Generate_InterfaceWithWriteOnlyProperty()
     {
         // A write-only property has nothing to resolve eagerly; the interface falls back.
         var source = @"using Autofac;
@@ -381,7 +381,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void NotNullConstraintIsGenerated()
+    public void Generate_NotNullConstraint()
     {
         // Exercises the 'notnull' generic constraint emission.
         var source = @"using Autofac;
@@ -413,7 +413,7 @@ namespace TestConsumer
     }
 
     [Fact]
-    public void NullConditionalInvocationIsDiscovered()
+    public void Generate_NullConditionalInvocation()
     {
         // A null-conditional registration call (builder?.RegisterAggregateService<T>()) uses a
         // MemberBindingExpressionSyntax; the generator must still discover it.

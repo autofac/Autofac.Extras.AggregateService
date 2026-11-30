@@ -24,7 +24,7 @@ public class CreateInstanceTests
     }
 
     [Fact]
-    public void CreateInstance_InterfaceType()
+    public void CreateInstanceReturnsAggregateForInterfaceType()
     {
         using var container = CreateContainer();
         var instance = AggregateServiceGenerator.CreateInstance(typeof(IAggregateService), container);
@@ -32,7 +32,7 @@ public class CreateInstanceTests
     }
 
     [Fact]
-    public void CreateInstance_NestedInterfaceType()
+    public void CreateInstanceReturnsAggregateForNestedInterfaceType()
     {
         using var container = CreateContainer();
 
@@ -43,7 +43,7 @@ public class CreateInstanceTests
     }
 
     [Fact]
-    public void CreateInstance_T_InterfaceType()
+    public void GenericCreateInstanceReturnsAggregateForInterfaceType()
     {
         using var container = CreateContainer();
         var instance = AggregateServiceGenerator.CreateInstance<IAggregateService>(container);

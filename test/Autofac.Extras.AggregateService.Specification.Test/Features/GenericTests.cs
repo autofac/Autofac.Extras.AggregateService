@@ -25,7 +25,7 @@ public class GenericTests
     }
 
     [Fact]
-    public void MethodWithManyParameters()
+    public void MethodWithManyParametersResolvesService()
     {
         // Issue #11: Previously with Castle, we ran into parameter limitations.
         // The dynamic proxy fallback maps method parameters onto a
@@ -45,7 +45,7 @@ public class GenericTests
     }
 
     [Fact]
-    public void MethodWithOpenGenericParameter()
+    public void MethodWithOpenGenericParameterPassesValueThrough()
     {
         // Issue #11: A function that takes a generic parameter doesn't use the parameter value.
         using var container = CreateAggregateContainer();

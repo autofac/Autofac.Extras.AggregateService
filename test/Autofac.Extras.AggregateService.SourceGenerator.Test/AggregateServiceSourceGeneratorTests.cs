@@ -94,7 +94,7 @@ public static class Registration
     }
 
     [Fact]
-    public Task Properties_ResolvedEagerly_SetterThrows()
+    public Task Properties_WithSetter()
     {
         var source = Wrap(@"
 public interface IMyService { }
@@ -216,7 +216,7 @@ public static class Registration
     }
 
     [Fact]
-    public Task MultipleAggregates_DeduplicatedAcrossCallSites()
+    public Task MultipleAggregates_RepeatedCallSites()
     {
         var source = Wrap(@"
 public interface IMyService { }
@@ -241,7 +241,7 @@ public static class Registration
     }
 
     [Fact]
-    public Task NoAggregateServices_EmitsNothing()
+    public Task NoAggregateServices_OnlyOtherRegistrations()
     {
         var source = Wrap(@"
 public static class Registration
@@ -346,7 +346,7 @@ public static class Registration
     }
 
     [Fact]
-    public Task RefAndOutParameters_FallBackToProxy()
+    public Task RefAndOutParameters()
     {
         // ref/out parameters cannot be faithfully generated, so the generator emits nothing and
         // reports AGSVC001; the runtime falls back to the dynamic proxy.

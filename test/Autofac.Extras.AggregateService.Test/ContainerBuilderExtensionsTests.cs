@@ -5,7 +5,7 @@ using Autofac.Extras.AggregateService.Test.Stubs;
 
 namespace Autofac.Extras.AggregateService.Test;
 
-public class ContainerBuilderExtensionsTestsSplit
+public class ContainerBuilderExtensionsTests
 {
     [Fact]
     public void RegisterAggregateService_NonInterfaceType()
@@ -26,5 +26,19 @@ public class ContainerBuilderExtensionsTestsSplit
     {
         var builder = new ContainerBuilder();
         Assert.Throws<ArgumentException>(() => builder.RegisterAggregateService<MyService>());
+    }
+
+    [Fact]
+    public void RegisterAggregateService_DeeplyNestedOpenGeneric()
+    {
+        var builder = new ContainerBuilder();
+
+        // while
+        // builder.RegisterAggregateService(typeof(IOpenGenericAggregateWithTypeParameter<IOpenGeneric<>>));
+        // is not syntactical legal, the following however is.
+        var myTrickyType = typeof(IOpenGenericAggregateWithTypeParameter<>).MakeGenericType(typeof(IOpenGeneric<>));
+
+        var action = new Action(() => builder.RegisterAggregateService(myTrickyType));
+        Assert.Throws<ArgumentException>(action);
     }
 }

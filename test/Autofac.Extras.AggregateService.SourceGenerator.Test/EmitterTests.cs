@@ -12,7 +12,7 @@ namespace Autofac.Extras.AggregateService.SourceGenerator.Test;
 public class EmitterTests
 {
     [Fact]
-    public void EmitRegistrations_EmitsModuleInitializerPolyfillWhenRequested()
+    public void EmitRegistrations_PolyfillRequested()
     {
         var model = CreateClosedModel();
 
@@ -24,7 +24,7 @@ public class EmitterTests
     }
 
     [Fact]
-    public void EmitRegistrations_OmitsModuleInitializerPolyfillWhenNotRequested()
+    public void EmitRegistrations_PolyfillNotRequested()
     {
         var model = CreateClosedModel();
 

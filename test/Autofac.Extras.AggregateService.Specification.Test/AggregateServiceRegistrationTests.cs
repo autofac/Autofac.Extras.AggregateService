@@ -6,10 +6,10 @@ using NSubstitute;
 
 namespace Autofac.Extras.AggregateService.Specification.Test;
 
-public class ContainerBuilderExtensionsTests
+public class AggregateServiceRegistrationTests
 {
     [Fact]
-    public void RegisterAggregateService_DifferentLifetimeScopes()
+    public void DifferentLifetimeScopesResolveDistinctScopedServices()
     {
         var builder = new ContainerBuilder();
         builder.RegisterAggregateService(typeof(IAggregateService));
@@ -25,7 +25,7 @@ public class ContainerBuilderExtensionsTests
     }
 
     [Fact]
-    public void RegisterAggregateService_InterfaceType()
+    public void RegistrationByTypeRegistersAggregate()
     {
         var builder = new ContainerBuilder();
         builder.RegisterAggregateService(typeof(IAggregateService));
@@ -35,7 +35,7 @@ public class ContainerBuilderExtensionsTests
     }
 
     [Fact]
-    public void RegisterAggregateService_PerDependencyScope()
+    public void ResolveReturnsNewAggregateEachTime()
     {
         var builder = new ContainerBuilder();
         builder.RegisterAggregateService<IAggregateService>();
@@ -49,7 +49,7 @@ public class ContainerBuilderExtensionsTests
     }
 
     [Fact]
-    public void RegisterAggregateService_T_InterfaceType()
+    public void GenericRegistrationRegistersAggregate()
     {
         var builder = new ContainerBuilder();
         builder.RegisterAggregateService<IAggregateService>();
