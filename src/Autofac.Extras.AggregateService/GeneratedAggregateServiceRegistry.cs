@@ -32,7 +32,11 @@ namespace Autofac.Extras.AggregateService;
 /// </remarks>
 public static class GeneratedAggregateServiceRegistry
 {
+#if NET9_0_OR_GREATER
+    private static readonly Lock _syncRoot = new();
+#else
     private static readonly object _syncRoot = new object();
+#endif
 
     // Closed (non-generic, or already-closed generic) interface type -> factory.
     private static readonly Dictionary<Type, Func<IComponentContext, object>> _closedFactories =
@@ -129,7 +133,7 @@ public static class GeneratedAggregateServiceRegistry
     [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "The RequiresDynamicCode call (CreateFromOpenGenericBacking) is only reached for open generic aggregate services. Closed aggregate services - the AOT-supported path - never reach it.")]
     internal static bool TryCreate(Type interfaceType, IComponentContext context, [NotNullWhen(true)] out object? instance)
     {
-        Func<IComponentContext, object>? factory = null;
+        Func<IComponentContext, object>? factory;
         Type? openBacking = null;
 
         lock (_syncRoot)

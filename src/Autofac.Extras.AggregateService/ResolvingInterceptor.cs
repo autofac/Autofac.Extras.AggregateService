@@ -137,7 +137,7 @@ public class ResolvingInterceptor : IInterceptor
 
                             var builtFuncType = baseFuncType.MakeGenericType(funcArgTypes);
                             var factory = (Delegate)_context.Resolve(builtFuncType);
-                            invocation.ReturnValue = factory!.DynamicInvoke(invocation.Arguments);
+                            invocation.ReturnValue = factory.DynamicInvoke(invocation.Arguments);
                         });
                 }
                 else
